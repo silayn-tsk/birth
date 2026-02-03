@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday 💖</title>
+  <style>
+    :root{
+      --bg1:#070818;
+      --bg2:#12072a;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --accent:#ff5ad6;
+      --accent2:#7c5cff;
+      --good:#39ffb6;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 900px at 20% 10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(1100px 900px at 80% 20%, rgba(255,90,214,.30), transparent 60%),
+        radial-gradient(900px 700px at 45% 90%, rgba(57,255,182,.14), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+
+    /* Subtle animated stars */
+    .stars, .stars2{
+      position:absolute; inset:-20%;
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.65) 40%, transparent 45%),
+        radial-gradient(1.8px 1.8px at 70% 10%, rgba(255,255,255,.55) 35%, transparent 40%),
+        radial-gradient(1.6px 1.6px at 30% 80%, rgba(255,255,255,.60) 40%, transparent 45%),
+        radial-gradient(1.4px 1.4px at 85% 75%, rgba(255,255,255,.55) 40%, transparent 45%),
+        radial-gradient(1.3px 1.3px at 55% 55%, rgba(255,255,255,.50) 40%, transparent 45%),
+        radial-gradient(1.2px 1.2px at 15% 60%, rgba(255,255,255,.45) 40%, transparent 45%);
+      background-size: 420px 420px;
+      opacity:.35;
+      filter: blur(.2px);
+      animation: drift 22s linear infinite;
+      pointer-events:none;
+    }
+    .stars2{
+      opacity:.2;
+      background-size: 560px 560px;
+      animation-duration: 34s;
+      mix-blend-mode: screen;
+    }
+    @keyframes drift{
+      from{transform:translate3d(0,0,0) rotate(0deg)}
+      to{transform:translate3d(4%,6%,0) rotate(10deg)}
+    }
+
+    /* Canvas effects layer */
+    canvas#fx{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      pointer-events:none;
+    }
+
+    /* Layout */
+    .wrap{
+      position:relative;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .card{
+      width:min(820px, 100%);
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(900px 300px at 20% 0%, rgba(255,90,214,.25), transparent 60%),
+        radial-gradient(900px 300px at 80% 0%, rgba(124,92,255,.25), transparent 60%);
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    .topbar{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow: 0 0 18px rgba(255,90,214,.45);
+    }
+    .pill{
+      font-size:12px;
+      color:rgba(255,255,255,.85);
+      border:1px solid rgba(255,255,255,.16);
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.15);
+    }
+    .content{
+      position:relative;
+      padding:20px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:16px;
+      min-height: 420px;
+    }
+    @media (max-width: 820px){
+      .content{grid-template-columns: 1fr; min-height:unset}
+    }
+
+    /* Screens */
+    .screen{
+      display:none;
+      animation: pop .45s ease;
+    }
+    .screen.active{display:block}
+    @keyframes pop{
+      from{transform: translateY(10px) scale(.98); opacity:0}
+      to{transform: translateY(0) scale(1); opacity:1}
+    }
+
+    h1,h2{margin:0 0 10px}
+    h1{
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.05;
+      letter-spacing:.2px;
+    }
+    h2{
+      font-size: clamp(20px, 3vw, 28px);
+      color:rgba(255,255,255,.92);
+    }
+    .sub{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+      margin: 8px 0 0;
+    }
+
+    .glow{
+      background: linear-gradient(90deg, #fff, #ffd5f3, #d7d2ff, #fff);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      filter: drop-shadow(0 10px 24px rgba(255,90,214,.20));
+      animation: shimmer 4.5s ease-in-out infinite;
+      background-size: 200% 100%;
+    }
+    @keyframes shimmer{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .note{
+      margin-top:14px;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(0,0,0,.18);
+      color:rgba(255,255,255,.86);
+      line-height:1.7;
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.85);
+    }
+
+    /* Right side panel */
+    .side{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      border-radius: 18px;
+      padding:14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .side::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(closest-side at 30% 20%, rgba(255,90,214,.22), transparent 60%),
+        radial-gradient(closest-side at 80% 30%, rgba(124,92,255,.18), transparent 60%),
+        radial-gradient(closest-side at 50% 90%, rgba(57,255,182,.14), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .side > *{position:relative}
+    .miniTitle{
+      font-weight:700;
+      margin:0 0 8px;
+    }
+    .row{
+      display:flex; gap:10px; align-items:center; margin:10px 0;
+      color:rgba(255,255,255,.86);
+      font-size:14px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.18);
+      width: fit-content;
+    }
+    .bar{
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.10);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .bar > span{
+      display:block;
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg,var(--accent),var(--accent2), var(--good));
+      transition: width .6s ease;
+    }
+
+    /* Buttons */
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top:16px;
+      flex-wrap: wrap;
+    }
+    button{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,.95);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      transition: transform .12s ease, background .2s ease, border-color .2s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    }
+    button:hover{transform: translateY(-1px); background: rgba(255,255,255,.12)}
+    button:active{transform: translateY(1px)}
+    .primary{
+      background: linear-gradient(135deg, rgba(255,90,214,.95), rgba(124,92,255,.92));
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 18px 45px rgba(255,90,214,.18);
+    }
+    .ghost{
+      background: rgba(0,0,0,.18);
+    }
+
+    /* Gallery */
+    .grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    @media (max-width: 520px){
+      .grid{grid-template-columns: repeat(2, 1fr);}
+    }
+    .ph{
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(140px 100px at 30% 30%, rgba(255,90,214,.22), transparent 60%),
+        radial-gradient(140px 100px at 80% 80%, rgba(124,92,255,.20), transparent 60%),
+        rgba(0,0,0,.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: rgba(255,255,255,.70);
+      font-weight: 800;
+      letter-spacing: .2px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ph::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(closest-side, rgba(255,255,255,.10), transparent 60%);
+      transform: rotate(20deg);
+      animation: sheen 5s ease-in-out infinite;
+      opacity:.65;
+    }
+    @keyframes sheen{
+      0%{transform: translateX(-10%) rotate(20deg)}
+      50%{transform: translateX(10%) rotate(20deg)}
+      100%{transform: translateX(-10%) rotate(20deg)}
+    }
+
+    /* Footer */
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:14px 16px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color:rgba(255,255,255,.75);
+      font-size:13px;
+    }
+    .step{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .bul{
+      width:8px;height:8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.20);
+      background: rgba(255,255,255,.10);
+    }
+    .bul.on{
+      background: linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow: 0 0 14px rgba(255,90,214,.35);
+      border-color: rgba(255,255,255,.30);
+    }
+
+    /* Floating balloons (CSS) */
+    .balloons{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.9;
+    }
+    .balloon{
+      position:absolute;
+      bottom:-120px;
+      width: 46px;
+      height: 60px;
+      border-radius: 50% 50% 48% 48%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 35%),
+                  linear-gradient(160deg, rgba(255,90,214,.95), rgba(124,92,255,.95));
+      filter: drop-shadow(0 14px 18px rgba(0,0,0,.35));
+      animation: floatUp linear infinite;
+      transform: translateZ(0);
+    }
+    .balloon::after{
+      content:"";
+      position:absolute;
+      left:50%; top:100%;
+      width:2px; height:70px;
+      background: rgba(255,255,255,.25);
+      transform: translateX(-50%);
+    }
+    @keyframes floatUp{
+      from{transform: translateY(0) translateX(0)}
+      to{transform: translateY(-120vh) translateX(18px)}
+    }
+
+    /* Music toggle */
+    .toggle{
+      display:flex; align-items:center; gap:10px;
+    }
+    .switch{
+      width:44px; height:26px;
+      border-radius:999px;
+      background: rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      position:relative;
+      cursor:pointer;
+    }
+    .knob{
+      width:20px; height:20px;
+      border-radius:999px;
+      position:absolute;
+      top:50%; left:4px;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,.85);
+      transition: left .22s ease, background .22s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
+    }
+    .switch.on{
+      background: rgba(255,90,214,.22);
+      border-color: rgba(255,255,255,.26);
+    }
+    .switch.on .knob{
+      left:20px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <canvas id="fx"></canvas>
+
+  <div class="balloons" id="balloons"></div>
+
+  <div class="wrap">
+    <div class="card" role="application" aria-label="Birthday Wish">
+      <div class="topbar">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Birthday Surprise</span>
+        </div>
+
+        <div class="toggle" title="Music may require a click to start">
+          <span class="pill" id="musicLabel">Music: OFF</span>
+          <div class="switch" id="musicSwitch" aria-label="Toggle music">
+            <div class="knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- LEFT: screens -->
+        <div>
+          <!-- Screen 1 -->
+          <section class="screen active" data-step="1">
+            <h1 class="glow">Hey <span id="personName">Aqsa</span> 💖</h1>
+            <p class="sub">
+              I made a tiny website for you… because texting “Happy Birthday” is too boring 😄
+            </p>
+
+            <div class="note">
+              <div>✅ Tap <span class="kbd">Start</span> and keep clicking <span class="kbd">Next</span>.</div>
+              <div>🎵 Turn music ON (top-right) after you press Start.</div>
+              <div>🎆 The final screen has fireworks.</div>
+            </div>
+
+            <div class="actions">
+              <button class="primary" id="startBtn">Start ✨</button>
+              <button class="ghost" id="customizeBtn" type="button">Customize Text ✍️</button>
+            </div>
+          </section>
+
+          <!-- Screen 2 -->
+          <section class="screen" data-step="2">
+            <h2 class="glow">A small wish…</h2>
+            <p class="sub" id="wishText">
+              May your day be filled with laughter, love, and the cutest moments.  
+              You deserve the happiest year ahead 🌙✨
+            </p>
+
+            <div class="note" id="typeNote">
+              <div><span class="kbd">Tip</span> This message types in like a “love letter”.</div>
+            </div>
+
+            <div class="actions">
+              <button class="ghost" data-prev>Back</button>
+              <button class="primary" data-next>Next ➜</button>
+            </div>
+          </section>
+
+          <!-- Screen 3 -->
+          <section class="screen" data-step="3">
+            <h2 class="glow">Some cute memories 📸</h2>
+            <p class="sub">Replace these placeholders with your photos (I show you how below).</p>
+
+            <div class="grid" id="gallery">
+              <div class="ph">Photo 1</div>
+              <div class="ph">Photo 2</div>
+              <div class="ph">Photo 3</div>
+              <div class="ph">Photo 4</div>
+              <div class="ph">Photo 5</div>
+              <div class="ph">Photo 6</div>
+            </div>
+
+            <div class="actions">
+              <button class="ghost" data-prev>Back</button>
+              <button class="primary" data-next>Next ➜</button>
+            </div>
+          </section>
+
+          <!-- Screen 4 (finale) -->
+          <section class="screen" data-step="4">
+            <h1 class="glow" style="margin-bottom:6px;">HAPPY BIRTHDAY 🎂</h1>
+            <p class="sub" id="finalLine">
+              You are special. Always stay happy, and keep shining ✨
+            </p>
+
+            <div class="note">
+              <div>🎆 Fireworks are running in the background.</div>
+              <div>🎈 Balloons are floating up.</div>
+              <div>💌 Add your final surprise line in the Customize panel.</div>
+            </div>
+
+            <div class="actions">
+              <button class="ghost" data-prev>Back</button>
+              <button class="primary" id="replayBtn">Replay 🔁</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: side panel -->
+        <aside class="side" aria-label="Progress">
+          <p class="miniTitle">Progress</p>
+
+          <div class="row">
+            <span class="chip">Step <b id="stepNum">1</b> / 4</span>
+          </div>
+
+          <div class="bar" aria-label="progress bar">
+            <span id="barFill"></span>
+          </div>
+
+          <div class="row" style="margin-top:14px;">
+            <span>✨ Effects:</span>
+            <span class="chip" id="fxState">Idle</span>
+          </div>
+
+          <div class="note" style="margin-top:12px;">
+            <div style="font-weight:800; margin-bottom:6px;">How to customize</div>
+            <div class="sub" style="margin:0">
+              Click <span class="kbd">Customize Text</span> and change the name + messages.
+              <br/><br/>
+              For photos: easiest is to replace each “Photo” box with an <span class="kbd">&lt;img&gt;</span> (instructions included in code comments).
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">
+        <div class="step" aria-label="steps">
+          <span class="bul on" id="b1"></span>
+          <span class="bul" id="b2"></span>
+          <span class="bul" id="b3"></span>
+          <span class="bul" id="b4"></span>
+        </div>
+        <div>Made with ❤️ using HTML/CSS/JS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Put your music file in the same folder and name it "song.mp3"
+       OR change src to a valid file path. Autoplay is blocked until a click. -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    /***************
+     * Quick config *
+     ***************/
+    const DEFAULTS = {
+      name: "Aqsa",
+      wish:
+        "May your day be filled with laughter, love, and the cutest moments.\n" +
+        "You deserve the happiest year ahead 🌙✨",
+      final:
+        "You are special. Always stay happy, and keep shining ✨"
+    };
+
+    /****************
+     * Screen logic  *
+     ****************/
+    const screens = [...document.querySelectorAll(".screen")];
+    const stepNumEl = document.getElementById("stepNum");
+    const barFill = document.getElementById("barFill");
+    const fxState = document.getElementById("fxState");
+    const nameEl = document.getElementById("personName");
+    const wishEl = document.getElementById("wishText");
+    const finalEl = document.getElementById("finalLine");
+    const bullets = [b1,b2,b3,b4];
+
+    let step = 1;
+    let started = false;
+    let typedOnce = false;
+
+    function setStep(n){
+      step = Math.max(1, Math.min(4, n));
+      screens.forEach(s => s.classList.toggle("active", +s.dataset.step === step));
+      stepNumEl.textContent = step;
+      barFill.style.width = ((step-1) / 3) * 100 + "%";
+      bullets.forEach((b,i)=> b.classList.toggle("on", i < step));
+
+      if(step === 2 && started && !typedOnce){
+        typedOnce = true;
+        typeText(wishEl, wishEl.textContent.trim(), 18);
+      }
+      if(step === 4){
+        fxState.textContent = "Fireworks + Balloons";
+        startFinale();
+      }else{
+        fxState.textContent = started ? "Running" : "Idle";
+        stopFinale();
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const next = e.target.closest("[data-next]");
+      const prev = e.target.closest("[data-prev]");
+      if(next) setStep(step+1);
+      if(prev) setStep(step-1);
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      started = true;
+      fxState.textContent = "Running";
+      // start gentle confetti burst
+      burstConfetti(160);
+      setStep(2);
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      typedOnce = false;
+      setStep(1);
+      burstConfetti(220);
+    });
+
+    document.getElementById("customizeBtn").addEventListener("click", () => openCustomize());
+
+    /***********************
+     * Simple typewriter    *
+     ***********************/
+    function typeText(el, fullText, speed=20){
+      const text = fullText.replace(/\n/g, "\n");
+      el.textContent = "";
+      let i = 0;
+
+      const tick = () => {
+        el.textContent = text.slice(0, i++);
+        if(i <= text.length) requestAnimationFrame(()=> setTimeout(tick, speed));
+      };
+      tick();
+    }
+
+    /***********************
+     * Customize prompt UI  *
+     ***********************/
+    function openCustomize(){
+      const newName = prompt("Name to show:", nameEl.textContent.trim()) ?? nameEl.textContent;
+      const newWish = prompt("Wish message (you can use \\n for new line):", wishEl.textContent.trim()) ?? wishEl.textContent;
+      const newFinal = prompt("Final screen line:", finalEl.textContent.trim()) ?? finalEl.textContent;
+
+      nameEl.textContent = newName.trim() || DEFAULTS.name;
+      wishEl.textContent = (newWish || DEFAULTS.wish).replace(/\\n/g, "\n");
+      finalEl.textContent = newFinal.trim() || DEFAULTS.final;
+
+      typedOnce = false; // re-type when entering step 2 again
+      burstConfetti(120);
+    }
+
+    // set defaults
+    nameEl.textContent = DEFAULTS.name;
+    wishEl.textContent = DEFAULTS.wish;
+    finalEl.textContent = DEFAULTS.final;
+
+    /***********************
+     * Music toggle         *
+     ***********************/
+    const bgm = document.getElementById("bgm");
+    const musicSwitch = document.getElementById("musicSwitch");
+    const musicLabel = document.getElementById("musicLabel");
+    let musicOn = false;
+
+    function setMusic(on){
+      musicOn = on;
+      musicSwitch.classList.toggle("on", on);
+      musicLabel.textContent = "Music: " + (on ? "ON" : "OFF");
+      if(on){
+        // will only play after a user gesture; if blocked, keep UI on.
+        bgm.volume = 0.7;
+        bgm.play().catch(()=>{ /* ignored */ });
+      }else{
+        bgm.pause();
+      }
+    }
+
+    musicSwitch.addEventListener("click", () => setMusic(!musicOn));
+
+    /***********************
+     * Balloons generator   *
+     ***********************/
+    const balloonWrap = document.getElementById("balloons");
+    let balloonTimer = null;
+
+    function spawnBalloon(){
+      const b = document.createElement("div");
+      b.className = "balloon";
+      const left = Math.random()*100;
+      const dur = 10 + Math.random()*10;
+      const delay = Math.random()*2;
+      const scale = 0.8 + Math.random()*0.8;
+
+      b.style.left = left + "vw";
+      b.style.animationDuration = dur + "s";
+      b.style.animationDelay = delay + "s";
+      b.style.transform = `scale(${scale})`;
+
+      // random hue-ish by overlay
+      const hue = Math.floor(Math.random()*360);
+      b.style.background =
+        `radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 35%),
+         linear-gradient(160deg, hsla(${hue}, 95%, 65%, .95), hsla(${(hue+60)%360}, 95%, 60%, .95))`;
+
+      balloonWrap.appendChild(b);
+      setTimeout(()=> b.remove(), (dur+delay)*1000 + 2000);
+    }
+
+    function startBalloons(){
+      if(balloonTimer) return;
+      balloonTimer = setInterval(spawnBalloon, 420);
+      for(let i=0;i<8;i++) spawnBalloon();
+    }
+    function stopBalloons(){
+      clearInterval(balloonTimer);
+      balloonTimer = null;
+      balloonWrap.innerHTML = "";
+    }
+
+    /***********************
+     * Canvas FX: fireworks & confetti
+     ***********************/
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+
+    function resize(){
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      canvas.width = Math.floor(innerWidth * dpr);
+      canvas.height = Math.floor(innerHeight * dpr);
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Particles
+    const confetti = [];
+    const fireworks = [];
+
+    function burstConfetti(count=120){
+      const x = innerWidth * (0.35 + Math.random()*0.3);
+      const y = innerHeight * (0.25 + Math.random()*0.2);
+      for(let i=0;i<count;i++){
+        confetti.push({
+          x, y,
+          vx: (Math.random()-0.5)*10,
+          vy: (Math.random()-1.2)*10,
+          g: 0.22 + Math.random()*0.18,
+          r: 2 + Math.random()*3,
+          life: 80 + Math.random()*70,
+          hue: Math.random()*360,
+          rot: Math.random()*Math.PI,
+          vr: (Math.random()-0.5)*0.2
+        });
+      }
+    }
+
+    function launchFirework(){
+      fireworks.push({
+        x: Math.random()*innerWidth,
+        y: innerHeight + 30,
+        vx: (Math.random()-0.5)*1.2,
+        vy: -(7 + Math.random()*3),
+        hue: Math.random()*360,
+        phase: "up",
+        life: 120
+      });
+    }
+
+    function explode(fw){
+      const n = 50 + Math.floor(Math.random()*40);
+      for(let i=0;i<n;i++){
+        const a = (Math.PI*2)*(i/n);
+        const sp = 2 + Math.random()*4.5;
+        fireworks.push({
+          x: fw.x,
+          y: fw.y,
+          vx: Math.cos(a)*sp + (Math.random()-0.5),
+          vy: Math.sin(a)*sp + (Math.random()-0.5),
+          hue: fw.hue + (Math.random()*40-20),
+          phase: "spark",
+          life: 70 + Math.random()*40
+        });
+      }
+    }
+
+    let raf = null;
+    let fireTimer = null;
+
+    function tick(){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+
+      // confetti
+      for(let i=confetti.length-1;i>=0;i--){
+        const p = confetti[i];
+        p.life -= 1;
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+
+        if(p.life <= 0 || p.y > innerHeight + 60){
+          confetti.splice(i,1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, 0.9)`;
+        ctx.fillRect(-p.r, -p.r, p.r*2.2, p.r*1.2);
+        ctx.restore();
+      }
+
+      // fireworks
+      for(let i=fireworks.length-1;i>=0;i--){
+        const f = fireworks[i];
+        f.life -= 1;
+
+        f.x += f.vx;
+        f.y += f.vy;
+
+        if(f.phase === "up"){
+          // slow down & gravity a bit
+          f.vy += 0.05;
+          // explode near top
+          if(f.vy > -1.2 || f.y < innerHeight*0.25){
+            explode(f);
+            fireworks.splice(i,1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.fillStyle = `hsla(${f.hue}, 95%, 70%, 0.9)`;
+          ctx.arc(f.x, f.y, 2.2, 0, Math.PI*2);
+          ctx.fill();
+        } else {
+          // spark
+          f.vy += 0.06;
+          ctx.beginPath();
+          ctx.fillStyle = `hsla(${f.hue}, 95%, 70%, 0.65)`;
+          ctx.arc(f.x, f.y, 1.6, 0, Math.PI*2);
+          ctx.fill();
+        }
+
+        if(f.life <= 0){
+          fireworks.splice(i,1);
+        }
+      }
+
+      raf = requestAnimationFrame(tick);
+    }
+
+    function startFinale(){
+      startBalloons();
+      if(!raf) raf = requestAnimationFrame(tick);
+      if(!fireTimer){
+        fireTimer = setInterval(() => {
+          launchFirework();
+          if(Math.random() < 0.35) burstConfetti(30);
+        }, 650);
+        // initial boom
+        burstConfetti(200);
+        for(let i=0;i<3;i++) launchFirework();
+      }
+    }
+
+    function stopFinale(){
+      stopBalloons();
+      if(fireTimer){
+        clearInterval(fireTimer);
+        fireTimer = null;
+      }
+      // keep gentle animation if started; otherwise stop fully
+      if(!started){
+        if(raf){
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+        confetti.length = 0;
+        fireworks.length = 0;
+        ctx.clearRect(0,0,innerWidth,innerHeight);
+      }
+    }
+
+    // show step 1 initially
+    setStep(1);
+
+    // also allow keyboard nav
+    window.addEventListener("keydown", (e)=>{
+      if(e.key === "ArrowRight") setStep(step+1);
+      if(e.key === "ArrowLeft") setStep(step-1);
+    });
+  </script>
+
+  <!--
+    ✅ HOW TO ADD REAL PHOTOS (replace placeholders):
+    Find:
+      <div class="ph">Photo 1</div>
+    Replace with:
+      <div class="ph"><img src="photos/1.jpg" alt="Photo 1" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"></div>
+
+    ✅ HOW TO ADD MUSIC:
+    Put a file "song.mp3" next to index.html (same folder),
+    OR change the <source src="song.mp3"> to your file path.
+  -->
+</body>
+</html>
