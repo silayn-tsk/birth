@@ -45,9 +45,11 @@
     @keyframes drift{from{transform:translate3d(0,0,0) rotate(0)} to{transform:translate3d(4%,6%,0) rotate(10deg)}}
 
     canvas#fx{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+    .balloons{position:absolute; inset:0; pointer-events:none; opacity:.9;}
+
     .wrap{position:relative; height:100%; display:flex; align-items:center; justify-content:center; padding:18px;}
     .card{
-      width:min(920px, 100%);
+      width:min(960px, 100%);
       background:var(--card);
       border:1px solid var(--stroke);
       border-radius:var(--radius);
@@ -69,7 +71,7 @@
       padding:14px 16px;
       border-bottom:1px solid rgba(255,255,255,.10);
     }
-    .brand{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.2px;}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:900; letter-spacing:.2px;}
     .dot{width:12px;height:12px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 18px rgba(255,90,214,.45);}
     .pill{
       font-size:12px; color:rgba(255,255,255,.85);
@@ -97,11 +99,11 @@
       position:relative;
       padding:20px;
       display:grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: 1.18fr .82fr;
       gap:16px;
-      min-height: 520px;
+      min-height: 560px;
     }
-    @media (max-width: 860px){.content{grid-template-columns:1fr; min-height:unset}}
+    @media (max-width: 900px){.content{grid-template-columns:1fr; min-height:unset}}
 
     .screen{display:none; animation: pop .45s ease;}
     .screen.active{display:block}
@@ -118,7 +120,7 @@
       background-size: 200% 100%;
     }
     @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-    .sub{color:var(--muted); font-size:15px; line-height:1.65; margin:8px 0 0;}
+    .sub{color:var(--muted); font-size:15px; line-height:1.65; margin:8px 0 0; white-space:pre-wrap;}
     .note{
       margin-top:14px;
       padding:14px;
@@ -141,7 +143,7 @@
       appearance:none; border:none; cursor:pointer;
       border-radius: 14px;
       padding: 11px 14px;
-      font-weight: 800;
+      font-weight: 900;
       color: rgba(255,255,255,.95);
       background: rgba(255,255,255,.08);
       border: 1px solid rgba(255,255,255,.16);
@@ -199,37 +201,11 @@
     .bul{width:8px;height:8px;border-radius:999px;border:1px solid rgba(255,255,255,.20);background: rgba(255,255,255,.10);}
     .bul.on{background: linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 0 14px rgba(255,90,214,.35); border-color: rgba(255,255,255,.30);}
 
-    /* Balloons */
-    .balloons{position:absolute; inset:0; pointer-events:none; opacity:.9;}
-    .balloon{
-      position:absolute; bottom:-120px;
-      width:46px; height:60px; border-radius:50% 50% 48% 48%;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 35%),
-        linear-gradient(160deg, rgba(255,90,214,.95), rgba(124,92,255,.95));
-      filter: drop-shadow(0 14px 18px rgba(0,0,0,.35));
-      animation: floatUp linear infinite;
-      transform: translateZ(0);
-    }
-    .balloon::after{content:""; position:absolute; left:50%; top:100%; width:2px; height:70px; background: rgba(255,255,255,.25); transform: translateX(-50%);}
-    @keyframes floatUp{from{transform: translateY(0) translateX(0)}to{transform: translateY(-120vh) translateX(18px)}}
-
     /********************
-     * Gift box scene
+     * Gift box
      ********************/
-    .stage{
-      display:grid;
-      place-items:center;
-      padding: 10px 0 0;
-      min-height: 320px;
-    }
-    .giftWrap{
-      position:relative;
-      width:min(360px, 80vw);
-      height:260px;
-      display:grid;
-      place-items:center;
-    }
+    .stage{display:grid; place-items:center; padding: 10px 0 0; min-height: 340px;}
+    .giftWrap{position:relative; width:min(420px, 86vw); height:280px; display:grid; place-items:center;}
     .spark{
       position:absolute; inset:-30%;
       background:
@@ -241,56 +217,32 @@
       transition: opacity .6s ease;
       pointer-events:none;
     }
-    .gift{
-      position:relative;
-      width: 220px;
-      height: 180px;
-      transform: translateY(10px);
-      cursor:pointer;
-      user-select:none;
-    }
+    .gift{position:relative; width: 230px; height: 190px; transform: translateY(10px); cursor:pointer; user-select:none;}
     .gift .box{
       position:absolute; left:0; right:0; bottom:0;
-      height: 140px;
+      height: 148px;
       border-radius: 18px;
-      background:
-        linear-gradient(135deg, rgba(255,90,214,.88), rgba(124,92,255,.92));
+      background: linear-gradient(135deg, rgba(255,90,214,.88), rgba(124,92,255,.92));
       border: 1px solid rgba(255,255,255,.20);
       box-shadow: 0 18px 45px rgba(0,0,0,.35);
       overflow:hidden;
     }
     .gift .box::before{
-      content:"";
-      position:absolute; inset:0;
+      content:""; position:absolute; inset:0;
       background:
         linear-gradient(90deg, rgba(255,255,255,.10), transparent 45%, rgba(255,255,255,.10)),
         radial-gradient(300px 140px at 30% 20%, rgba(255,255,255,.16), transparent 60%);
       opacity:.9;
-      pointer-events:none;
     }
-    .gift .ribbonV{
-      position:absolute; left:50%; bottom:0;
-      width: 28px; height: 140px;
-      transform: translateX(-50%);
-      background: rgba(255,255,255,.22);
-      border-left:1px solid rgba(255,255,255,.18);
-      border-right:1px solid rgba(255,255,255,.18);
-      mix-blend-mode: screen;
-    }
-    .gift .ribbonH{
-      position:absolute; left:0; right:0; bottom:55px;
-      height: 26px;
-      background: rgba(255,255,255,.18);
-      border-top:1px solid rgba(255,255,255,.14);
-      border-bottom:1px solid rgba(255,255,255,.14);
-      mix-blend-mode: screen;
-    }
+    .gift .ribbonV{position:absolute; left:50%; bottom:0; width: 28px; height: 148px; transform: translateX(-50%);
+      background: rgba(255,255,255,.22); border-left:1px solid rgba(255,255,255,.18); border-right:1px solid rgba(255,255,255,.18); mix-blend-mode: screen;}
+    .gift .ribbonH{position:absolute; left:0; right:0; bottom:58px; height: 26px;
+      background: rgba(255,255,255,.18); border-top:1px solid rgba(255,255,255,.14); border-bottom:1px solid rgba(255,255,255,.14); mix-blend-mode: screen;}
     .gift .lid{
-      position:absolute; left:-6px; right:-6px; top: 38px;
-      height: 70px;
+      position:absolute; left:-6px; right:-6px; top: 40px;
+      height: 74px;
       border-radius: 18px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
       border: 1px solid rgba(255,255,255,.18);
       box-shadow: 0 18px 50px rgba(0,0,0,.35);
       transform-origin: 50% 100%;
@@ -298,62 +250,25 @@
       transition: transform .75s cubic-bezier(.2,.9,.1,1);
       overflow:hidden;
     }
-    .gift .lid::after{
-      content:"";
-      position:absolute; inset:-40%;
-      background: radial-gradient(closest-side, rgba(255,255,255,.12), transparent 60%);
-      transform: rotate(20deg);
-      opacity:.7;
-    }
-    .gift .bow{
-      position:absolute; left:50%; top: 18px;
-      transform: translateX(-50%);
-      width: 120px; height: 60px;
-      pointer-events:none;
-    }
-    .bow:before, .bow:after{
-      content:"";
-      position:absolute; top:0;
+    .gift .bow{position:absolute; left:50%; top: 18px; transform: translateX(-50%); width: 120px; height: 60px; pointer-events:none;}
+    .bow:before,.bow:after{
+      content:""; position:absolute; top:0;
       width: 56px; height: 40px;
       border-radius: 20px 20px 22px 22px;
       background: rgba(255,255,255,.22);
       border:1px solid rgba(255,255,255,.16);
       box-shadow: 0 10px 25px rgba(0,0,0,.22);
-      transform-origin: 100% 50%;
     }
     .bow:before{left:4px; transform: rotate(-12deg);}
-    .bow:after{right:4px; transform: rotate(12deg); transform-origin:0% 50%;}
-    .bow .knot{
-      position:absolute; left:50%; top:18px;
-      transform: translateX(-50%);
-      width: 18px; height: 18px;
-      border-radius: 6px;
-      background: rgba(255,255,255,.28);
-      border:1px solid rgba(255,255,255,.18);
-    }
-    .giftHint{
-      margin-top:10px;
-      font-size:13px;
-      color: rgba(255,255,255,.78);
-      text-align:center;
-    }
-    .gift.open .lid{
-      transform: rotate(-28deg) translateY(-50px);
-    }
+    .bow:after{right:4px; transform: rotate(12deg);}
+    .bow .knot{position:absolute; left:50%; top:18px; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 6px;
+      background: rgba(255,255,255,.28); border:1px solid rgba(255,255,255,.18);}
+    .gift.open .lid{transform: rotate(-28deg) translateY(-52px);}
     .gift.open ~ .spark{opacity:1;}
-    .gift.open .box{
-      animation: wobble .6s ease;
-    }
-    @keyframes wobble{
-      0%{transform:translateX(0)}
-      25%{transform:translateX(-4px)}
-      50%{transform:translateX(4px)}
-      75%{transform:translateX(-2px)}
-      100%{transform:translateX(0)}
-    }
+    .giftHint{margin-top:10px; font-size:13px; color: rgba(255,255,255,.78); text-align:center;}
 
     /********************
-     * Photos slider
+     * Slider (10 photos)
      ********************/
     .slider{
       position:relative;
@@ -363,115 +278,63 @@
       overflow:hidden;
       margin-top: 12px;
     }
-    .track{
-      display:flex;
-      width:100%;
-      transform: translateX(0);
-      transition: transform .6s ease;
-    }
-    .slide{
-      min-width:100%;
-      aspect-ratio: 16 / 10;
-      display:grid;
-      place-items:center;
-      position:relative;
-    }
-    .slide .ph{
-      width:92%;
-      height:86%;
+    .track{display:flex; width:100%; transform: translateX(0); transition: transform .6s ease;}
+    .slide{min-width:100%; aspect-ratio: 16 / 10; display:grid; place-items:center;}
+    .ph{
+      width:92%; height:86%;
       border-radius: 18px;
       border:1px solid rgba(255,255,255,.14);
       background:
         radial-gradient(140px 100px at 30% 30%, rgba(255,90,214,.22), transparent 60%),
         radial-gradient(140px 100px at 80% 80%, rgba(124,92,255,.20), transparent 60%),
         rgba(0,0,0,.20);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-weight: 900;
-      color: rgba(255,255,255,.78);
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 900; color: rgba(255,255,255,.78);
       overflow:hidden;
     }
-    .slide img{
-      width:100%; height:100%;
-      object-fit:cover;
-      display:block;
-    }
-    .navBtns{
-      position:absolute; inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      pointer-events:none;
-    }
-    .navBtns button{
-      pointer-events:auto;
-      margin: 0 10px;
-      padding: 10px 12px;
-      border-radius: 999px;
-    }
-    .dots{
-      display:flex; gap:8px; justify-content:center;
-      margin-top:10px;
-    }
-    .dots span{
-      width:8px; height:8px; border-radius:999px;
-      border:1px solid rgba(255,255,255,.22);
-      background: rgba(255,255,255,.10);
-      cursor:pointer;
-    }
-    .dots span.on{
-      background: linear-gradient(135deg,var(--accent),var(--accent2));
-      border-color: rgba(255,255,255,.30);
-      box-shadow: 0 0 12px rgba(255,90,214,.30);
-    }
+    .ph img{width:100%; height:100%; object-fit:cover; display:block;}
+    .navBtns{position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; pointer-events:none;}
+    .navBtns button{pointer-events:auto; margin:0 10px; padding:10px 12px; border-radius:999px;}
+    .dots{display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap;}
+    .dots span{width:8px;height:8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background: rgba(255,255,255,.10);cursor:pointer;}
+    .dots span.on{background: linear-gradient(135deg,var(--accent),var(--accent2));border-color: rgba(255,255,255,.30);box-shadow: 0 0 12px rgba(255,90,214,.30);}
 
     /********************
-     * Cake animation
+     * Cake appear bounce
      ********************/
-    .cakeStage{
-      display:grid;
-      place-items:center;
-      padding: 6px 0 0;
-      min-height: 330px;
+    .cakeStage{display:grid; place-items:center; padding: 6px 0 0; min-height: 350px;}
+    .cakeWrap{
+      transform: scale(.55);
+      opacity: 0;
+      animation: none;
     }
-    .cake{
-      position:relative;
-      width: min(360px, 86vw);
-      height: 260px;
-      filter: drop-shadow(0 18px 45px rgba(0,0,0,.35));
+    .cakeWrap.show{
+      animation: cakePop .85s cubic-bezier(.2,1.2,.2,1) both;
     }
-    .plate{
-      position:absolute; left:50%; bottom:18px; transform:translateX(-50%);
-      width: 92%; height: 28px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.12);
-      border:1px solid rgba(255,255,255,.14);
+    @keyframes cakePop{
+      0%{transform:scale(.55); opacity:0}
+      60%{transform:scale(1.06); opacity:1}
+      82%{transform:scale(.97)}
+      100%{transform:scale(1)}
     }
+
+    .cake{position:relative; width: min(380px, 88vw); height: 270px; filter: drop-shadow(0 18px 45px rgba(0,0,0,.35));}
+    .plate{position:absolute; left:50%; bottom:18px; transform:translateX(-50%); width: 92%; height: 28px; border-radius: 999px; background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.14);}
     .tier{
       position:absolute; left:50%; transform:translateX(-50%);
-      width: 78%;
-      height: 80px;
-      bottom: 44px;
+      width: 78%; height: 84px; bottom: 44px;
       border-radius: 22px;
-      background:
-        linear-gradient(135deg, rgba(255,90,214,.85), rgba(124,92,255,.88));
+      background: linear-gradient(135deg, rgba(255,90,214,.85), rgba(124,92,255,.88));
       border:1px solid rgba(255,255,255,.20);
       overflow:hidden;
     }
-    .tier:before{
-      content:"";
-      position:absolute; inset:0;
-      background:
-        radial-gradient(400px 120px at 30% 20%, rgba(255,255,255,.14), transparent 60%),
-        linear-gradient(90deg, rgba(255,255,255,.10), transparent 50%, rgba(255,255,255,.10));
-      opacity:.9;
-    }
+    .tier:before{content:""; position:absolute; inset:0;
+      background: radial-gradient(400px 120px at 30% 20%, rgba(255,255,255,.14), transparent 60%),
+                  linear-gradient(90deg, rgba(255,255,255,.10), transparent 50%, rgba(255,255,255,.10));
+      opacity:.9;}
     .icing{
       position:absolute; left:50%; transform:translateX(-50%);
-      width: 80%;
-      height: 52px;
-      bottom: 108px;
+      width: 80%; height: 54px; bottom: 112px;
       border-radius: 22px 22px 28px 28px;
       background: rgba(255,255,255,.16);
       border:1px solid rgba(255,255,255,.16);
@@ -486,50 +349,33 @@
       animation: drip 2.8s ease-in-out infinite;
       opacity:.95;
     }
-    @keyframes drip{
-      0%,100%{transform: translateY(0)}
-      50%{transform: translateY(6px)}
-    }
-    .candles{
-      position:absolute; left:50%; top: 20px; transform:translateX(-50%);
-      display:flex; gap:16px;
-    }
-    .candle{
-      width: 12px; height: 62px;
-      border-radius: 8px;
-      background: rgba(255,255,255,.18);
-      border:1px solid rgba(255,255,255,.18);
-      position:relative;
-      overflow:visible;
-    }
-    .candle:before{
-      content:"";
-      position:absolute; inset:0;
-      background: linear-gradient(180deg, rgba(255,255,255,.10), transparent);
-      opacity:.9;
-    }
+    @keyframes drip{0%,100%{transform: translateY(0)}50%{transform: translateY(6px)}}
+    .candles{position:absolute; left:50%; top: 16px; transform:translateX(-50%); display:flex; gap:16px;}
+    .candle{width: 12px; height: 66px; border-radius: 8px; background: rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.18); position:relative;}
     .flame{
-      position:absolute; left:50%; top:-18px;
-      transform:translateX(-50%);
-      width: 14px; height: 18px;
-      border-radius: 999px 999px 999px 999px;
+      position:absolute; left:50%; top:-18px; transform:translateX(-50%);
+      width: 14px; height: 18px; border-radius: 999px;
       background: radial-gradient(circle at 40% 35%, rgba(255,255,255,.85), rgba(255,230,120,.65) 35%, rgba(255,120,80,.45) 65%, rgba(255,90,214,.18) 100%);
       filter: blur(.1px) drop-shadow(0 0 14px rgba(255,210,120,.35));
       animation: flicker .12s infinite alternate;
       transform-origin: 50% 90%;
     }
-    @keyframes flicker{
-      from{transform:translateX(-50%) rotate(-4deg) scale(1)}
-      to{transform:translateX(-50%) rotate(5deg) scale(1.05)}
-    }
-    .cakeText{
-      text-align:center;
-      margin-top: 12px;
-      font-weight:900;
-      letter-spacing:.2px;
-    }
+    @keyframes flicker{from{transform:translateX(-50%) rotate(-4deg) scale(1)}to{transform:translateX(-50%) rotate(5deg) scale(1.05)}}
+    .cakeText{text-align:center; margin-top: 10px; font-weight:900; letter-spacing:.2px;}
 
-    .balloons{position:absolute; inset:0; pointer-events:none; opacity:.9;}
+    /********************
+     * Balloons
+     ********************/
+    .balloon{
+      position:absolute; bottom:-120px;
+      width:46px; height:60px; border-radius:50% 50% 48% 48%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 35%),
+                  linear-gradient(160deg, rgba(255,90,214,.95), rgba(124,92,255,.95));
+      filter: drop-shadow(0 14px 18px rgba(0,0,0,.35));
+      animation: floatUp linear infinite;
+    }
+    .balloon::after{content:""; position:absolute; left:50%; top:100%; width:2px; height:70px; background: rgba(255,255,255,.25); transform: translateX(-50%);}
+    @keyframes floatUp{from{transform: translateY(0) translateX(0)}to{transform: translateY(-120vh) translateX(18px)}}
   </style>
 </head>
 <body>
@@ -542,29 +388,26 @@
     <div class="card">
       <div class="topbar">
         <div class="brand">
-          <span class="dot" aria-hidden="true"></span>
+          <span class="dot"></span>
           <span>Birthday Surprise</span>
         </div>
-
         <div class="toggle" title="Tap to start/stop background music">
           <span class="pill" id="musicLabel">Music: OFF</span>
-          <div class="switch" id="musicSwitch" aria-label="Toggle music">
-            <div class="knob"></div>
-          </div>
+          <div class="switch" id="musicSwitch"><div class="knob"></div></div>
         </div>
       </div>
 
       <div class="content">
         <!-- LEFT -->
         <div>
-          <!-- Screen 1: Gift box -->
+          <!-- Screen 1: Gift -->
           <section class="screen active" data-step="1">
-            <h1 class="glow">A surprise for <span id="personName">Aqsa</span> 🎁</h1>
-            <p class="sub">Click the gift box to open it ✨</p>
+            <h1 class="glow type" data-text="A surprise for Aqsa 🎁"></h1>
+            <p class="sub type" data-text="Click the gift box to open it ✨"></p>
 
             <div class="stage">
               <div class="giftWrap">
-                <div class="gift" id="gift" role="button" aria-label="Open gift">
+                <div class="gift" id="gift">
                   <div class="bow"><div class="knot"></div></div>
                   <div class="lid"></div>
                   <div class="box">
@@ -583,16 +426,13 @@
             </div>
           </section>
 
-          <!-- Screen 2: Wish text -->
+          <!-- Screen 2: Wish -->
           <section class="screen" data-step="2">
-            <h2 class="glow">Happy Birthday 💖</h2>
-            <p class="sub" id="wishText">
-              May your day be filled with laughter, love, and all the cutest moments.
-              You deserve the happiest year ahead 🌙✨
-            </p>
+            <h2 class="glow type" data-text="Happy Birthday 💖"></h2>
+            <p class="sub type" data-text="May your day be filled with laughter, love, and all the cutest moments.\nYou deserve the happiest year ahead 🌙✨"></p>
 
             <div class="note">
-              <div>Now… let’s see some memories 📸</div>
+              <span class="type" data-text="Now… let’s see some memories 📸"></span>
             </div>
 
             <div class="actions">
@@ -601,35 +441,18 @@
             </div>
           </section>
 
-          <!-- Screen 3: Photos slide in -->
+          <!-- Screen 3: Photos -->
           <section class="screen" data-step="3">
-            <h2 class="glow">Memories 📸</h2>
-            <p class="sub">Your photos slide in. Replace placeholders with your images.</p>
+            <h2 class="glow type" data-text="Memories 📸"></h2>
+            <p class="sub type" data-text="10 photos of her — sliding in with love. Use photos/1.jpg to photos/10.jpg"></p>
 
-            <div class="slider" aria-label="photo slider">
+            <div class="slider">
               <div class="track" id="track">
-                <div class="slide">
-                  <div class="ph">
-                    <span>Photo 1</span>
-                    <!-- Example:
-                    <img src="photos/1.jpg" alt="Photo 1"/>
-                    -->
-                  </div>
-                </div>
-                <div class="slide">
-                  <div class="ph"><span>Photo 2</span></div>
-                </div>
-                <div class="slide">
-                  <div class="ph"><span>Photo 3</span></div>
-                </div>
-                <div class="slide">
-                  <div class="ph"><span>Photo 4</span></div>
-                </div>
+                <!-- 10 slides auto-generated by JS if images exist -->
               </div>
-
               <div class="navBtns">
-                <button class="ghost" id="prevSlideBtn">‹</button>
-                <button class="ghost" id="nextSlideBtn">›</button>
+                <button class="ghost" id="prevSlideBtn" type="button">‹</button>
+                <button class="ghost" id="nextSlideBtn" type="button">›</button>
               </div>
             </div>
 
@@ -641,38 +464,40 @@
             </div>
           </section>
 
-          <!-- Screen 4: Cake animation + fireworks -->
+          <!-- Screen 4: Cake -->
           <section class="screen" data-step="4">
-            <h1 class="glow">Make a wish 🎂</h1>
-            <p class="sub" id="finalLine">You are special. Always stay happy, and keep shining ✨</p>
+            <h1 class="glow type" data-text="Make a wish 🎂"></h1>
+            <p class="sub type" data-text="You are special. Always stay happy, and keep shining ✨"></p>
 
             <div class="cakeStage">
-              <div class="cake" aria-label="cake animation">
-                <div class="candles" aria-hidden="true">
-                  <div class="candle"><div class="flame"></div></div>
-                  <div class="candle"><div class="flame"></div></div>
-                  <div class="candle"><div class="flame"></div></div>
-                  <div class="candle"><div class="flame"></div></div>
-                </div>
+              <div class="cakeWrap" id="cakeWrap">
+                <div class="cake">
+                  <div class="candles">
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                  </div>
 
-                <div class="icing">
-                  <div class="drip" style="left:10%; animation-delay:.1s"></div>
-                  <div class="drip" style="left:22%; height:30px; animation-delay:.4s"></div>
-                  <div class="drip" style="left:38%; height:44px; animation-delay:.2s"></div>
-                  <div class="drip" style="left:55%; height:32px; animation-delay:.6s"></div>
-                  <div class="drip" style="left:70%; height:46px; animation-delay:.3s"></div>
-                  <div class="drip" style="left:84%; height:34px; animation-delay:.5s"></div>
-                </div>
+                  <div class="icing">
+                    <div class="drip" style="left:10%; animation-delay:.1s"></div>
+                    <div class="drip" style="left:22%; height:30px; animation-delay:.4s"></div>
+                    <div class="drip" style="left:38%; height:44px; animation-delay:.2s"></div>
+                    <div class="drip" style="left:55%; height:32px; animation-delay:.6s"></div>
+                    <div class="drip" style="left:70%; height:46px; animation-delay:.3s"></div>
+                    <div class="drip" style="left:84%; height:34px; animation-delay:.5s"></div>
+                  </div>
 
-                <div class="tier"></div>
-                <div class="plate"></div>
+                  <div class="tier"></div>
+                  <div class="plate"></div>
+                </div>
+                <div class="cakeText glow type" data-text="HAPPY BIRTHDAY!"></div>
               </div>
-              <div class="cakeText glow">HAPPY BIRTHDAY!</div>
             </div>
 
             <div class="actions">
               <button class="ghost" data-prev>Back</button>
-              <button class="primary" id="replayBtn">Replay 🔁</button>
+              <button class="primary" id="replayBtn" type="button">Replay 🔁</button>
             </div>
           </section>
         </div>
@@ -680,20 +505,18 @@
         <!-- RIGHT -->
         <aside class="side">
           <p class="miniTitle">Progress</p>
-
           <div class="row">
             <span class="chip">Step <b id="stepNum">1</b> / 4</span>
             <span class="chip" id="fxState">Idle</span>
           </div>
-
           <div class="bar"><span id="barFill"></span></div>
 
           <div class="note" style="margin-top:12px;">
-            <div style="font-weight:900; margin-bottom:8px;">Setup</div>
+            <div style="font-weight:900; margin-bottom:8px;">Files</div>
             <div class="sub" style="margin:0">
-              ✅ Put <span class="kbd">song.mp3</span> in the same folder.<br/>
-              ✅ Replace slides with <span class="kbd">&lt;img&gt;</span> tags.<br/><br/>
-              <span class="kbd">Note</span> Music autoplay is blocked unless a user clicks — your toggle click counts.
+              ✅ <span class="kbd">song.mp3</span> next to index.html<br/>
+              ✅ Create folder <span class="kbd">photos</span><br/>
+              ✅ Add images: <span class="kbd">1.jpg</span> ... <span class="kbd">10.jpg</span>
             </div>
           </div>
 
@@ -704,7 +527,7 @@
       </div>
 
       <div class="footer">
-        <div class="stepDots" aria-label="steps">
+        <div class="stepDots">
           <span class="bul on" id="b1"></span>
           <span class="bul" id="b2"></span>
           <span class="bul" id="b3"></span>
@@ -715,36 +538,30 @@
     </div>
   </div>
 
-  <!-- Background Music -->
   <audio id="bgm" preload="auto" loop>
     <source src="song.mp3" type="audio/mpeg"/>
   </audio>
 
   <script>
     /***************
-     * Quick config *
+     * Config
      ***************/
-    const DEFAULTS = {
+    const CONFIG = {
       name: "Aqsa",
-      wish:
-        "May your day be filled with laughter, love, and all the cutest moments.\n" +
-        "You deserve the happiest year ahead 🌙✨",
-      final: "You are special. Always stay happy, and keep shining ✨",
-      autoSlideMs: 2600
+      autoSlideMs: 2500,
+      photoCount: 10,
+      photoFolder: "photos",
+      photoExt: "jpg"
     };
 
-    /****************
-     * Elements      *
-     ****************/
+    /***************
+     * Elements
+     ***************/
     const screens = [...document.querySelectorAll(".screen")];
     const stepNumEl = document.getElementById("stepNum");
     const barFill = document.getElementById("barFill");
     const fxState = document.getElementById("fxState");
     const bullets = [b1,b2,b3,b4];
-
-    const nameEl = document.getElementById("personName");
-    const wishEl = document.getElementById("wishText");
-    const finalEl = document.getElementById("finalLine");
 
     const gift = document.getElementById("gift");
     const skipGiftBtn = document.getElementById("skipGiftBtn");
@@ -752,38 +569,159 @@
     const replayBtn = document.getElementById("replayBtn");
     const burstBtn = document.getElementById("burstBtn");
 
-    // slider
-    const track = document.getElementById("track");
-    const dotsWrap = document.getElementById("dots");
-    const prevSlideBtn = document.getElementById("prevSlideBtn");
-    const nextSlideBtn = document.getElementById("nextSlideBtn");
-    const slides = [...track.querySelectorAll(".slide")];
-
-    // balloons
-    const balloonWrap = document.getElementById("balloons");
-
     // music
     const bgm = document.getElementById("bgm");
     const musicSwitch = document.getElementById("musicSwitch");
     const musicLabel = document.getElementById("musicLabel");
     let musicOn = false;
 
+    // slider
+    const track = document.getElementById("track");
+    const dotsWrap = document.getElementById("dots");
+    const prevSlideBtn = document.getElementById("prevSlideBtn");
+    const nextSlideBtn = document.getElementById("nextSlideBtn");
+
+    // cake
+    const cakeWrap = document.getElementById("cakeWrap");
+
+    // balloons
+    const balloonWrap = document.getElementById("balloons");
+
     // state
     let step = 1;
     let giftOpened = false;
-
-    // slider state
     let idx = 0;
     let autoTimer = null;
 
-    // defaults
-    nameEl.textContent = DEFAULTS.name;
-    wishEl.textContent = DEFAULTS.wish;
-    finalEl.textContent = DEFAULTS.final;
+    /***************
+     * Typing (every screen)
+     ***************/
+    const activeTypeRuns = new Map(); // el -> interval id
 
-    /****************
-     * Navigation    *
-     ****************/
+    function stopTyping(el){
+      const id = activeTypeRuns.get(el);
+      if(id){ clearInterval(id); activeTypeRuns.delete(el); }
+    }
+
+    function typeElement(el, text, speed=18){
+      stopTyping(el);
+      el.textContent = "";
+      let i = 0;
+      const id = setInterval(() => {
+        el.textContent = text.slice(0, i++);
+        if(i > text.length){
+          clearInterval(id);
+          activeTypeRuns.delete(el);
+        }
+      }, speed);
+      activeTypeRuns.set(el, id);
+    }
+
+    function runTypingForScreen(screen){
+      // stop all previous typing first
+      for(const [el] of activeTypeRuns) stopTyping(el);
+
+      const items = [...screen.querySelectorAll(".type")];
+      // type them one-by-one for nicer effect
+      let delay = 0;
+      items.forEach((el) => {
+        const text = (el.getAttribute("data-text") || "").replace(/\\n/g, "\n");
+        const speed = el.tagName === "H1" || el.tagName === "H2" ? 22 : 14;
+        setTimeout(() => typeElement(el, text, speed), delay);
+        delay += Math.min(900, 220 + text.length * 12);
+      });
+    }
+
+    function setTypedText(screen){
+      // If needed, you can “instantly fill” texts
+      // Not used currently.
+    }
+
+    /***************
+     * Build 10 slides
+     ***************/
+    function buildSlides(){
+      track.innerHTML = "";
+      for(let i=1;i<=CONFIG.photoCount;i++){
+        const slide = document.createElement("div");
+        slide.className = "slide";
+
+        const ph = document.createElement("div");
+        ph.className = "ph";
+
+        const img = document.createElement("img");
+        img.alt = "Photo " + i;
+        img.src = `${CONFIG.photoFolder}/${i}.${CONFIG.photoExt}`;
+
+        // If image not found, show label fallback
+        img.onerror = () => {
+          ph.innerHTML = `<span>Photo ${i}<br/><small style="opacity:.7">(missing ${CONFIG.photoFolder}/${i}.${CONFIG.photoExt})</small></span>`;
+        };
+
+        ph.appendChild(img);
+        slide.appendChild(ph);
+        track.appendChild(slide);
+      }
+    }
+
+    function buildDots(){
+      dotsWrap.innerHTML = "";
+      for(let i=0;i<CONFIG.photoCount;i++){
+        const d = document.createElement("span");
+        d.addEventListener("click", () => goToSlide(i));
+        dotsWrap.appendChild(d);
+      }
+      paintDots();
+    }
+
+    function paintDots(){
+      [...dotsWrap.children].forEach((d,i)=> d.classList.toggle("on", i === idx));
+    }
+
+    function goToSlide(i, instant=false){
+      idx = (i + CONFIG.photoCount) % CONFIG.photoCount;
+      track.style.transition = instant ? "none" : "transform .6s ease";
+      track.style.transform = `translateX(${-idx * 100}%)`;
+      paintDots();
+      if(instant) requestAnimationFrame(()=> track.style.transition = "transform .6s ease");
+    }
+
+    function startAutoSlide(){
+      stopAutoSlide();
+      autoTimer = setInterval(()=> goToSlide(idx+1), CONFIG.autoSlideMs);
+    }
+    function stopAutoSlide(){
+      if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+    }
+
+    prevSlideBtn.addEventListener("click", ()=> { goToSlide(idx-1); startAutoSlide(); });
+    nextSlideBtn.addEventListener("click", ()=> { goToSlide(idx+1); startAutoSlide(); });
+
+    /***************
+     * Music (BGM)
+     ***************/
+    function setMusic(on){
+      musicOn = on;
+      musicSwitch.classList.toggle("on", on);
+      musicLabel.textContent = "Music: " + (on ? "ON" : "OFF");
+
+      if(on){
+        bgm.volume = 0.75;
+        bgm.play().catch(()=>{});
+      }else{
+        bgm.pause();
+      }
+    }
+    musicSwitch.addEventListener("click", () => setMusic(!musicOn));
+
+    // If user clicks anywhere and music is ON but still paused, retry.
+    document.addEventListener("pointerdown", () => {
+      if(musicOn && bgm.paused) bgm.play().catch(()=>{});
+    }, {passive:true});
+
+    /***************
+     * Navigation
+     ***************/
     function setStep(n){
       step = Math.max(1, Math.min(4, n));
       screens.forEach(s => s.classList.toggle("active", +s.dataset.step === step));
@@ -791,31 +729,44 @@
       barFill.style.width = ((step-1) / 3) * 100 + "%";
       bullets.forEach((b,i)=> b.classList.toggle("on", i < step));
 
+      const active = screens.find(s => s.classList.contains("active"));
+      runTypingForScreen(active);
+
       if(step === 1){
         fxState.textContent = "Idle";
         stopFinale();
         stopAutoSlide();
+        cakeWrap?.classList.remove("show");
       }
       if(step === 2){
         fxState.textContent = "Confetti";
         burstConfetti(140);
         stopFinale();
         stopAutoSlide();
-        typeText(wishEl, wishEl.textContent.trim(), 16);
+        cakeWrap?.classList.remove("show");
       }
       if(step === 3){
         fxState.textContent = "Slides";
         burstConfetti(80);
+        buildSlides();
         buildDots();
         goToSlide(idx, true);
         startAutoSlide();
         stopFinale();
+        cakeWrap?.classList.remove("show");
       }
       if(step === 4){
-        fxState.textContent = "Fireworks + Balloons";
+        fxState.textContent = "Fireworks + Cake";
         burstConfetti(180);
         startFinale();
         stopAutoSlide();
+        // cake pop animation
+        cakeWrap.classList.remove("show");
+        requestAnimationFrame(()=> {
+          // retrigger animation
+          void cakeWrap.offsetWidth;
+          cakeWrap.classList.add("show");
+        });
       }
     }
 
@@ -826,120 +777,45 @@
       if(prev) setStep(step-1);
     });
 
-    /****************
-     * Gift box      *
-     ****************/
+    window.addEventListener("keydown", (e)=>{
+      if(e.key === "ArrowRight") setStep(step+1);
+      if(e.key === "ArrowLeft") setStep(step-1);
+    });
+
+    /***************
+     * Gift open
+     ***************/
     function openGift(){
       if(giftOpened) return;
       giftOpened = true;
       gift.classList.add("open");
       burstConfetti(220);
-
-      // go next after the animation
       setTimeout(()=> setStep(2), 850);
     }
-
     gift.addEventListener("click", openGift);
     skipGiftBtn.addEventListener("click", () => setStep(2));
 
-    /***********************
-     * Simple typewriter    *
-     ***********************/
-    function typeText(el, fullText, speed=18){
-      const text = fullText.replace(/\n/g, "\n");
-      el.textContent = "";
-      let i = 0;
-      const tick = () => {
-        el.textContent = text.slice(0, i++);
-        if(i <= text.length) requestAnimationFrame(()=> setTimeout(tick, speed));
-      };
-      tick();
-    }
+    /***************
+     * Customize
+     ***************/
+    customizeBtn.addEventListener("click", () => {
+      const name = prompt("Her name:", CONFIG.name) ?? CONFIG.name;
+      CONFIG.name = (name.trim() || CONFIG.name);
 
-    /***********************
-     * Customize prompt     *
-     ***********************/
-    function openCustomize(){
-      const newName = prompt("Name to show:", nameEl.textContent.trim()) ?? nameEl.textContent;
-      const newWish = prompt("Wish message (use \\n for new line):", wishEl.textContent.trim()) ?? wishEl.textContent;
-      const newFinal = prompt("Final screen line:", finalEl.textContent.trim()) ?? finalEl.textContent;
-
-      nameEl.textContent = (newName.trim() || DEFAULTS.name);
-      wishEl.textContent = (newWish || DEFAULTS.wish).replace(/\\n/g, "\n");
-      finalEl.textContent = (newFinal.trim() || DEFAULTS.final);
+      // Update screen 1 title text
+      const s1 = document.querySelector('.screen[data-step="1"]');
+      const h1 = s1.querySelector("h1.type");
+      h1.setAttribute("data-text", `A surprise for ${CONFIG.name} 🎁`);
 
       burstConfetti(120);
-    }
-    customizeBtn.addEventListener("click", openCustomize);
+      // re-type the current screen
+      const active = screens.find(s => s.classList.contains("active"));
+      runTypingForScreen(active);
+    });
 
-    /****************
-     * Slider        *
-     ****************/
-    function buildDots(){
-      dotsWrap.innerHTML = "";
-      slides.forEach((_, i) => {
-        const d = document.createElement("span");
-        d.addEventListener("click", () => goToSlide(i));
-        dotsWrap.appendChild(d);
-      });
-      paintDots();
-    }
-
-    function paintDots(){
-      [...dotsWrap.children].forEach((d,i)=> d.classList.toggle("on", i === idx));
-    }
-
-    function goToSlide(i, instant=false){
-      idx = (i + slides.length) % slides.length;
-      track.style.transition = instant ? "none" : "transform .6s ease";
-      track.style.transform = `translateX(${-idx * 100}%)`;
-      paintDots();
-      // restore transition next frame if instant
-      if(instant) requestAnimationFrame(()=> track.style.transition = "transform .6s ease");
-    }
-
-    function startAutoSlide(){
-      stopAutoSlide();
-      autoTimer = setInterval(()=> goToSlide(idx+1), DEFAULTS.autoSlideMs);
-    }
-    function stopAutoSlide(){
-      if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
-    }
-
-    prevSlideBtn.addEventListener("click", ()=> { goToSlide(idx-1); startAutoSlide(); });
-    nextSlideBtn.addEventListener("click", ()=> { goToSlide(idx+1); startAutoSlide(); });
-
-    /****************
-     * Music toggle   *
-     ****************/
-    function setMusic(on){
-      musicOn = on;
-      musicSwitch.classList.toggle("on", on);
-      musicLabel.textContent = "Music: " + (on ? "ON" : "OFF");
-
-      if(on){
-        // IMPORTANT: must be triggered by user gesture (toggle click is fine)
-        bgm.volume = 0.75;
-        bgm.play().catch(() => {
-          // If blocked, keep UI on; user can tap again.
-        });
-      }else{
-        bgm.pause();
-      }
-    }
-
-    musicSwitch.addEventListener("click", () => setMusic(!musicOn));
-
-    // Helpful: if the user clicks anywhere and music is ON but not playing, try again
-    document.addEventListener("pointerdown", () => {
-      if(musicOn && bgm.paused){
-        bgm.play().catch(()=>{});
-      }
-    }, {passive:true});
-
-    /***********************
-     * Confetti + Fireworks *
-     ***********************/
+    /***************
+     * FX: confetti & fireworks
+     ***************/
     const canvas = document.getElementById("fx");
     const ctx = canvas.getContext("2d");
 
@@ -986,15 +862,13 @@
         life: 120
       });
     }
-
     function explode(fw){
       const n = 50 + Math.floor(Math.random()*40);
       for(let i=0;i<n;i++){
         const a = (Math.PI*2)*(i/n);
         const sp = 2 + Math.random()*4.5;
         fireworks.push({
-          x: fw.x,
-          y: fw.y,
+          x: fw.x, y: fw.y,
           vx: Math.cos(a)*sp + (Math.random()-0.5),
           vy: Math.sin(a)*sp + (Math.random()-0.5),
           hue: fw.hue + (Math.random()*40-20),
@@ -1035,8 +909,7 @@
       for(let i=fireworks.length-1;i>=0;i--){
         const f = fireworks[i];
         f.life -= 1;
-        f.x += f.vx;
-        f.y += f.vy;
+        f.x += f.vx; f.y += f.vy;
 
         if(f.phase === "up"){
           f.vy += 0.05;
@@ -1057,17 +930,15 @@
           ctx.fill();
         }
 
-        if(f.life <= 0){
-          fireworks.splice(i,1);
-        }
+        if(f.life <= 0) fireworks.splice(i,1);
       }
 
       raf = requestAnimationFrame(tick);
     }
 
-    /****************
-     * Balloons      *
-     ****************/
+    /***************
+     * Balloons
+     ***************/
     let balloonTimer = null;
     function spawnBalloon(){
       const b = document.createElement("div");
@@ -1077,7 +948,6 @@
       const delay = Math.random()*2;
       const scale = 0.8 + Math.random()*0.8;
       const hue = Math.floor(Math.random()*360);
-
       b.style.left = left + "vw";
       b.style.animationDuration = dur + "s";
       b.style.animationDelay = delay + "s";
@@ -1085,7 +955,6 @@
       b.style.background =
         `radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 35%),
          linear-gradient(160deg, hsla(${hue}, 95%, 65%, .95), hsla(${(hue+60)%360}, 95%, 60%, .95))`;
-
       balloonWrap.appendChild(b);
       setTimeout(()=> b.remove(), (dur+delay)*1000 + 2000);
     }
@@ -1111,17 +980,15 @@
         for(let i=0;i<3;i++) launchFirework();
       }
     }
-
     function stopFinale(){
       stopBalloons();
       if(fireTimer){ clearInterval(fireTimer); fireTimer = null; }
       if(raf){ cancelAnimationFrame(raf); raf = null; }
       fireworks.length = 0;
-      // keep confetti only if user triggers
       ctx.clearRect(0,0,innerWidth,innerHeight);
     }
 
-    burstBtn.addEventListener("click", ()=> burstConfetti(200));
+    burstBtn.addEventListener("click", ()=> burstConfetti(220));
 
     replayBtn.addEventListener("click", () => {
       giftOpened = false;
@@ -1133,29 +1000,20 @@
       setStep(1);
     });
 
-    // keyboard nav
-    window.addEventListener("keydown", (e)=>{
-      if(e.key === "ArrowRight") setStep(step+1);
-      if(e.key === "ArrowLeft") setStep(step-1);
-    });
-
-    // init
+    // init typing for screen 1
     setStep(1);
   </script>
 
   <!--
-    ✅ HOW TO ADD YOUR REAL PHOTOS (very easy):
-    Replace each placeholder in Screen 3 like:
-
-    <div class="ph"><span>Photo 1</span></div>
-
-    with:
-    <div class="ph"><img src="photos/1.jpg" alt="Photo 1"></div>
-
-    Then create a folder named "photos" and put 1.jpg, 2.jpg, etc inside.
-
-    ✅ MUSIC:
-    Put song.mp3 next to index.html (same folder) OR change the audio src.
+    ✅ Put files like this:
+    /your-folder/
+      index.html
+      song.mp3
+      /photos/
+        1.jpg
+        2.jpg
+        ...
+        10.jpg
   -->
 </body>
 </html>
